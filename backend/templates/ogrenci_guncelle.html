@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Öğrenci Güncelle</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+        padding: 30px;
+      }
+
+      .container {
+        max-width: 750px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      }
+
+      h1 {
+        color: #2c3e50;
+      }
+
+      .top-menu {
+        margin-bottom: 20px;
+      }
+
+      .top-menu a {
+        text-decoration: none;
+        background: #2c7be5;
+        color: white;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-weight: bold;
+      }
+
+      label {
+        display: block;
+        margin-top: 14px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-sizing: border-box;
+      }
+
+      button {
+        margin-top: 20px;
+        background: #ffc107;
+        color: #000;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #ffca2c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Öğrenci Güncelle</h1>
+
+      <div class="top-menu">
+        <a href="/ogrenciler">Öğrenci Listesine Dön</a>
+      </div>
+
+      <form method="POST">
+        <label>Öğrenci No</label>
+        <input
+          type="text"
+          name="ogrenci_no"
+          value="{{ ogrenci.ogrenci_no }}"
+          required
+        />
+
+        <label>Ad</label>
+        <input type="text" name="ad" value="{{ ogrenci.ad }}" required />
+
+        <label>Soyad</label>
+        <input type="text" name="soyad" value="{{ ogrenci.soyad }}" required />
+
+        <label>TC No</label>
+        <input
+          type="text"
+          name="tc_no"
+          maxlength="11"
+          value="{{ ogrenci.tc_no or '' }}"
+        />
+
+        <label>Doğum Tarihi</label>
+        <input
+          type="date"
+          name="dogum_tarihi"
+          value="{{ ogrenci.dogum_tarihi or '' }}"
+        />
+
+        <label>Telefon</label>
+        <input type="text" name="telefon" value="{{ ogrenci.telefon or '' }}" />
+
+        <label>Adres</label>
+        <textarea name="adres" rows="4">{{ ogrenci.adres or '' }}</textarea>
+
+        <label>Durum</label>
+        <select name="durum">
+          <option
+            value="Aktif"
+            {%
+            if
+            ogrenci.durum=""
+            ="Aktif"
+            %}selected{%
+            endif
+            %}
+          >
+            Aktif
+          </option>
+          <option
+            value="Pasif"
+            {%
+            if
+            ogrenci.durum=""
+            ="Pasif"
+            %}selected{%
+            endif
+            %}
+          >
+            Pasif
+          </option>
+          <option
+            value="Mezun"
+            {%
+            if
+            ogrenci.durum=""
+            ="Mezun"
+            %}selected{%
+            endif
+            %}
+          >
+            Mezun
+          </option>
+          <option
+            value="Kaydı Silindi"
+            {%
+            if
+            ogrenci.durum=""
+            ="Kaydı Silindi"
+            %}selected{%
+            endif
+            %}
+          >
+            Kaydı Silindi
+          </option>
+        </select>
+
+        <button type="submit">Bilgileri Güncelle</button>
+      </form>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Öğrenci Detay</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+        padding: 30px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      .card {
+        background: white;
+        padding: 22px;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        margin-bottom: 20px;
+      }
+
+      h1,
+      h2 {
+        color: #2c3e50;
+      }
+
+      .top-menu {
+        margin-bottom: 20px;
+      }
+
+      .top-menu a {
+        text-decoration: none;
+        background: #2c7be5;
+        color: white;
+        padding: 10px 14px;
+        border-radius: 8px;
+        margin-right: 8px;
+        font-weight: bold;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(250px, 1fr));
+        gap: 12px;
+      }
+
+      .item {
+        background: #f8fafc;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+      }
+
+      .label {
+        font-weight: bold;
+        color: #555;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+      }
+
+      th {
+        background: #2c3e50;
+        color: white;
+        padding: 10px;
+        text-align: left;
+      }
+
+      td {
+        border-bottom: 1px solid #ddd;
+        padding: 9px;
+      }
+
+      tr:hover {
+        background: #f1f5f9;
+      }
+
+      .empty {
+        color: #777;
+        font-style: italic;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 8px;
+        background: #e7f1ff;
+        color: #084298;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="top-menu">
+        <a href="/ogrenciler">Öğrenci Listesine Dön</a>
+        <a href="/ogrenci-guncelle/{{ ogrenci.ogrenci_id }}"
+          >Öğrenciyi Güncelle</a
+        >
+      </div>
+
+      <div class="card">
+        <h1>{{ ogrenci.ad }} {{ ogrenci.soyad }} - Öğrenci Detay</h1>
+
+        <div class="grid">
+          <div class="item">
+            <span class="label">Öğrenci No:</span>
+            {{ ogrenci.ogrenci_no }}
+          </div>
+
+          <div class="item">
+            <span class="label">TC No:</span>
+            {{ ogrenci.tc_no or "-" }}
+          </div>
+
+          <div class="item">
+            <span class="label">Doğum Tarihi:</span>
+            {{ ogrenci.dogum_tarihi or "-" }}
+          </div>
+
+          <div class="item">
+            <span class="label">Telefon:</span>
+            {{ ogrenci.telefon or "-" }}
+          </div>
+
+          <div class="item">
+            <span class="label">Kayıt Tarihi:</span>
+            {{ ogrenci.kayit_tarihi }}
+          </div>
+
+          <div class="item">
+            <span class="label">Durum:</span>
+            <span class="badge">{{ ogrenci.durum }}</span>
+          </div>
+
+          <div class="item">
+            <span class="label">Adres:</span>
+            {{ ogrenci.adres or "-" }}
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Veli Bilgileri</h2>
+
+        {% if veliler %}
+        <table>
+          <thead>
+            <tr>
+              <th>Ad Soyad</th>
+              <th>Yakınlık</th>
+              <th>Asıl Veli Mi?</th>
+              <th>Telefon</th>
+              <th>Email</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for veli in veliler %}
+            <tr>
+              <td>{{ veli.ad }} {{ veli.soyad }}</td>
+              <td>{{ veli.yakinlik }}</td>
+              <td>{{ "Evet" if veli.asil_veli_mi else "Hayır" }}</td>
+              <td>{{ veli.telefon }}</td>
+              <td>{{ veli.email or "-" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p class="empty">Bu öğrenciye bağlı veli kaydı yok.</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Sınıf / Şube Bilgileri</h2>
+
+        {% if siniflar %}
+        <table>
+          <thead>
+            <tr>
+              <th>Sınıf</th>
+              <th>Şube</th>
+              <th>Kayıt Tarihi</th>
+              <th>Aktif Mi?</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for sinif in siniflar %}
+            <tr>
+              <td>{{ sinif.sinif_adi }}</td>
+              <td>{{ sinif.sube_adi }}</td>
+              <td>{{ sinif.kayit_tarihi }}</td>
+              <td>{{ "Evet" if sinif.aktif_mi else "Hayır" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p class="empty">Bu öğrenciye bağlı sınıf/şube kaydı yok.</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Aldığı Dersler</h2>
+
+        {% if dersler %}
+        <table>
+          <thead>
+            <tr>
+              <th>Ders Adı</th>
+              <th>Ders Kodu</th>
+              <th>Öğretmen</th>
+              <th>Kayıt Tarihi</th>
+              <th>Aktif Mi?</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ders in dersler %}
+            <tr>
+              <td>{{ ders.ders_adi }}</td>
+              <td>{{ ders.ders_kodu }}</td>
+              <td>
+                {% if ders.ogretmen_ad %} {{ ders.ogretmen_ad }} {{
+                ders.ogretmen_soyad }} {% else %} - {% endif %}
+              </td>
+              <td>{{ ders.kayit_tarihi }}</td>
+              <td>{{ "Evet" if ders.aktif_mi else "Hayır" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p class="empty">Bu öğrenciye bağlı ders kaydı yok.</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Ödeme Bilgileri</h2>
+
+        {% if odemeler %}
+        <table>
+          <thead>
+            <tr>
+              <th>Miktar</th>
+              <th>Ödeme Tarihi</th>
+              <th>Son Ödeme Tarihi</th>
+              <th>Durum</th>
+              <th>Ödeme Tipi</th>
+              <th>Açıklama</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for odeme in odemeler %}
+            <tr>
+              <td>{{ odeme.miktar }} TL</td>
+              <td>{{ odeme.odeme_tarihi or "-" }}</td>
+              <td>{{ odeme.son_odeme_tarihi or "-" }}</td>
+              <td>{{ odeme.durum }}</td>
+              <td>{{ odeme.odeme_tipi or "-" }}</td>
+              <td>{{ odeme.aciklama or "-" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p class="empty">Bu öğrenciye ait ödeme kaydı yok.</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Devamsızlık Bilgileri</h2>
+
+        {% if devamsizliklar %}
+        <table>
+          <thead>
+            <tr>
+              <th>Ders</th>
+              <th>Tarih</th>
+              <th>Durum</th>
+              <th>Açıklama</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for devamsizlik in devamsizliklar %}
+            <tr>
+              <td>{{ devamsizlik.ders_adi }}</td>
+              <td>{{ devamsizlik.tarih }}</td>
+              <td>{{ devamsizlik.durum }}</td>
+              <td>{{ devamsizlik.aciklama or "-" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p class="empty">Bu öğrenciye ait devamsızlık kaydı yok.</p>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

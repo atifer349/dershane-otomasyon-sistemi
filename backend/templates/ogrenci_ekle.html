@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Öğrenci Ekle</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+        padding: 30px;
+      }
+
+      .container {
+        max-width: 700px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      }
+
+      h1 {
+        color: #2c3e50;
+      }
+
+      .top-menu {
+        margin-bottom: 20px;
+      }
+
+      .top-menu a {
+        text-decoration: none;
+        background: #2c7be5;
+        color: white;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-weight: bold;
+      }
+
+      label {
+        display: block;
+        margin-top: 14px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-sizing: border-box;
+      }
+
+      button {
+        margin-top: 20px;
+        background: #198754;
+        color: white;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #146c43;
+      }
+
+      .note {
+        color: #666;
+        font-size: 14px;
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Yeni Öğrenci Ekle</h1>
+
+      <div class="top-menu">
+        <a href="/ogrenciler">Öğrenci Listesine Dön</a>
+      </div>
+
+      <form method="POST">
+        <label>Öğrenci No</label>
+        <input
+          type="text"
+          name="ogrenci_no"
+          placeholder="Örn: OGR-1025"
+          required
+        />
+
+        <label>Ad</label>
+        <input type="text" name="ad" placeholder="Örn: Ahmet" required />
+
+        <label>Soyad</label>
+        <input type="text" name="soyad" placeholder="Örn: Yılmaz" required />
+
+        <label>TC No</label>
+        <input
+          type="text"
+          name="tc_no"
+          maxlength="11"
+          placeholder="11 haneli TC No"
+        />
+
+        <label>Doğum Tarihi</label>
+        <input type="date" name="dogum_tarihi" />
+
+        <label>Telefon</label>
+        <input type="text" name="telefon" placeholder="Örn: 05551234567" />
+
+        <label>Adres</label>
+        <textarea name="adres" rows="4" placeholder="Öğrenci adresi"></textarea>
+
+        <button type="submit">Öğrenciyi Kaydet</button>
+
+        <p class="note">Not: Öğrenci numarası ve TC No benzersiz olmalıdır.</p>
+      </form>
+    </div>
+  </body>
+</html>

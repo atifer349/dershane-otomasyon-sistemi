@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Öğrenci Listesi</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+        padding: 30px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      }
+
+      h1 {
+        color: #2c3e50;
+      }
+
+      .top-menu {
+        margin-bottom: 20px;
+      }
+
+      .top-menu a {
+        text-decoration: none;
+        background: #2c7be5;
+        color: white;
+        padding: 10px 14px;
+        border-radius: 8px;
+        margin-right: 8px;
+        font-weight: bold;
+      }
+
+      .top-menu a:hover {
+        background: #1a5fc1;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      }
+
+      th {
+        background: #2c3e50;
+        color: white;
+        padding: 10px;
+        text-align: left;
+      }
+
+      td {
+        border-bottom: 1px solid #ddd;
+        padding: 9px;
+      }
+
+      tr:hover {
+        background: #f1f5f9;
+      }
+
+      .status {
+        font-weight: bold;
+        color: #198754;
+      }
+
+      .flash {
+        background: #d1e7dd;
+        color: #0f5132;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+      }
+
+      .btn-detail,
+      .btn-edit,
+      .btn-delete {
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        margin-right: 4px;
+      }
+
+      .btn-detail {
+        background: #0dcaf0;
+        color: #000;
+      }
+
+      .btn-edit {
+        background: #ffc107;
+        color: #000;
+      }
+
+      .btn-delete {
+        background: #dc3545;
+        color: white;
+      }
+
+      .btn-detail:hover {
+        background: #31d2f2;
+      }
+
+      .btn-edit:hover {
+        background: #ffca2c;
+      }
+
+      .btn-delete:hover {
+        background: #bb2d3b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Öğrenci Listesi</h1>
+
+      <div class="top-menu">
+        <a href="/">Ana Sayfa</a>
+        <a href="/ogrenci-ekle">Yeni Öğrenci Ekle</a>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for category, message in messages %}
+      <div class="flash">{{ message }}</div>
+      {% endfor %} {% endif %} {% endwith %}
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Öğrenci No</th>
+            <th>Ad</th>
+            <th>Soyad</th>
+            <th>TC No</th>
+            <th>Doğum Tarihi</th>
+            <th>Telefon</th>
+            <th>Kayıt Tarihi</th>
+            <th>Durum</th>
+            <th>İşlemler</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ogrenci in ogrenciler %}
+          <tr>
+            <td>{{ ogrenci.ogrenci_id }}</td>
+            <td>{{ ogrenci.ogrenci_no }}</td>
+            <td>{{ ogrenci.ad }}</td>
+            <td>{{ ogrenci.soyad }}</td>
+            <td>{{ ogrenci.tc_no or "-" }}</td>
+            <td>{{ ogrenci.dogum_tarihi or "-" }}</td>
+            <td>{{ ogrenci.telefon or "-" }}</td>
+            <td>{{ ogrenci.kayit_tarihi }}</td>
+            <td class="status">{{ ogrenci.durum }}</td>
+            <td>
+              <a
+                class="btn-detail"
+                href="/ogrenci-detay/{{ ogrenci.ogrenci_id }}"
+                >Detay</a
+              >
+              <a
+                class="btn-edit"
+                href="/ogrenci-guncelle/{{ ogrenci.ogrenci_id }}"
+                >Güncelle</a
+              >
+
+              <form
+                action="/ogrenci-sil/{{ ogrenci.ogrenci_id }}"
+                method="POST"
+                style="display: inline"
+                onsubmit="
+                  return confirm('Bu öğrenciyi silmek istediğine emin misin?');
+                "
+              >
+                <button type="submit" class="btn-delete">Sil</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="9">Henüz öğrenci kaydı yok.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>
