@@ -1074,5 +1074,4 @@ Mevcut mimaride her API isteğinde yeni bir veritabanı bağlantısı açılıp 
 ### HTTPS
 
 Docker Compose yapılandırması HTTP üzerinden çalışır. Canlı ortamda NGINX'e SSL sertifikası eklenmeli (Let's Encrypt veya kurumsal sertifika).
-#   D e r s h a n e - o t o m a s y o n u  
- 
+#
